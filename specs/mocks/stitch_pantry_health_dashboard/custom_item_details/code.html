@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel Pantry - Add Custom Item</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#25c0f4",
+                        "primary-dark": "#009acb",
+                        "background-light": "#f9fafa",
+                        "background-dark": "#111317",
+                        "surface-dark": "#1c2126",
+                        "surface-active": "#232930",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem", 
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto overflow-hidden shadow-2xl bg-background-dark">
+<!-- Header -->
+<header class="flex items-center justify-between px-5 pt-14 pb-4 bg-background-dark sticky top-0 z-10">
+<button class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-gray-400 hover:text-white active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 28px;">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight flex-1 text-center pr-8">Add Custom Item</h1>
+</header>
+<!-- Main Form Content -->
+<main class="flex-1 flex flex-col px-5 pb-8 space-y-8 overflow-y-auto no-scrollbar">
+<!-- Item Name Section -->
+<div class="space-y-3 group">
+<label class="block text-sm font-medium text-gray-400 uppercase tracking-wider ml-1 group-focus-within:text-primary transition-colors" for="item-name">Item Name</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border-2 border-transparent text-white text-lg placeholder:text-gray-600 rounded-lg py-4 px-4 focus:ring-0 focus:border-primary focus:outline-none transition-all shadow-lg" id="item-name" placeholder="e.g., Canned Peaches" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</div>
+</div>
+</div>
+<!-- Category Section -->
+<div class="space-y-3 group">
+<label class="block text-sm font-medium text-gray-400 uppercase tracking-wider ml-1 group-focus-within:text-primary transition-colors" for="category">Category</label>
+<div class="relative w-full">
+<select class="w-full appearance-none bg-surface-dark border-2 border-transparent text-white text-lg rounded-lg py-4 pl-4 pr-12 focus:ring-0 focus:border-primary focus:outline-none transition-all shadow-lg text-gray-400" id="category">
+<option disabled="" selected="" value="">Select Category</option>
+<option class="text-white" value="canned">Canned Goods</option>
+<option class="text-white" value="dry">Dry Storage</option>
+<option class="text-white" value="water">Water</option>
+<option class="text-white" value="medical">Medical Supplies</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 28px;">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Quantity Stepper -->
+<div class="space-y-3">
+<label class="block text-sm font-medium text-gray-400 uppercase tracking-wider ml-1">Initial Quantity</label>
+<div class="flex items-center justify-between bg-surface-dark rounded-lg p-2 shadow-lg border-2 border-transparent focus-within:border-primary/50 transition-colors">
+<button class="h-14 w-16 flex items-center justify-center rounded bg-surface-active active:bg-red-500/20 active:text-red-400 text-white transition-colors" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="flex-1 flex flex-col items-center justify-center h-14">
+<input class="bg-transparent border-none text-center text-2xl font-bold text-white p-0 focus:ring-0 w-20 appearance-none m-0" type="number" value="1"/>
+<span class="text-xs text-gray-500 font-medium -mt-1">UNITS</span>
+</div>
+<button class="h-14 w-16 flex items-center justify-center rounded bg-primary text-background-dark active:bg-primary-dark transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-weight: 600;">add</span>
+</button>
+</div>
+</div>
+<!-- Location Selector -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="block text-sm font-medium text-gray-400 uppercase tracking-wider ml-1">Storage Location</label>
+<button class="text-xs font-bold text-primary hover:text-white uppercase tracking-wider flex items-center gap-1" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span> New
+                    </button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Active State -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="location" type="radio" value="pantry"/>
+<div class="flex items-center gap-3 p-4 rounded-lg bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-gray-500 peer-checked:text-primary">kitchen</span>
+<span class="text-base font-medium text-gray-300 peer-checked:text-white">Pantry</span>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-lg opacity-0 peer-checked:opacity-100 pointer-events-none shadow-[0_0_15px_rgba(37,192,244,0.3)]"></div>
+</label>
+<!-- Inactive State -->
+<label class="cursor-pointer relative group">
+<input checked="" class="peer sr-only" name="location" type="radio" value="basement"/>
+<div class="flex items-center gap-3 p-4 rounded-lg bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-gray-500 peer-checked:text-primary">warehouse</span>
+<span class="text-base font-medium text-gray-300 peer-checked:text-white">Basement</span>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-lg opacity-0 peer-checked:opacity-100 pointer-events-none shadow-[0_0_15px_rgba(37,192,244,0.3)]"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="location" type="radio" value="garage"/>
+<div class="flex items-center gap-3 p-4 rounded-lg bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-gray-500 peer-checked:text-primary">garage_home</span>
+<span class="text-base font-medium text-gray-300 peer-checked:text-white">Garage</span>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-lg opacity-0 peer-checked:opacity-100 pointer-events-none shadow-[0_0_15px_rgba(37,192,244,0.3)]"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="location" type="radio" value="bunker"/>
+<div class="flex items-center gap-3 p-4 rounded-lg bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-gray-500 peer-checked:text-primary">lock</span>
+<span class="text-base font-medium text-gray-300 peer-checked:text-white">Bunker A</span>
+</div>
+<div class="absolute inset-0 border-2 border-primary rounded-lg opacity-0 peer-checked:opacity-100 pointer-events-none shadow-[0_0_15px_rgba(37,192,244,0.3)]"></div>
+</label>
+</div>
+</div>
+<!-- Spacing for scrolling past the FAB if needed -->
+<div class="h-24"></div>
+</main>
+<!-- Floating Footer Action -->
+<div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-12">
+<button class="w-full bg-primary hover:bg-primary-dark text-background-dark text-lg font-bold py-4 rounded-xl shadow-lg flex items-center justify-between px-6 transition-all active:scale-[0.98]">
+<span>Next: Set Dates</span>
+<span class="material-symbols-outlined bg-black/10 rounded-full p-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

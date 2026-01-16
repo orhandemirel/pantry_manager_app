@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scanner Quick-Action Drawer</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "primary-dark": "#0e8db9",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#111317",
+                        "surface-dark": "#191C21",
+                        "surface-border": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Subtle scanline effect for camera background */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-hidden h-screen w-full relative">
+<!-- Camera Viewfinder Layer (Background) -->
+<div class="absolute inset-0 z-0 bg-black">
+<!-- Simulated blurred camera feed -->
+<div class="absolute inset-0 opacity-60">
+<img class="w-full h-full object-cover blur-[2px]" data-alt="Blurred pantry shelves with various canned goods seen through a camera viewfinder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8KDxGwRIX8a9fEPLw3c9R_aXoG5y98aR1G2_z6lUZ0000Mq3clSnKsxWht0iHugtEtLdzOFxTPXpYO1n7drrpNh1hSiEZFI0k_vlOnXN7j1h0AvklhwgMoFOCXakHpxu5hvPixAAQiCvlJ6RO2XbGw3iTINujPkE17w-gKUAewfxD9E1CG-ea15GVjkAV36NS2Nr3W_376YGvkFJZl6H2_eWnPb-Xlb53qA32buzeL5q4otOBNHOp6zHFYQOrfXveSiVwzmNLZA"/>
+</div>
+<!-- Viewfinder Reticles -->
+<div class="absolute inset-0 pointer-events-none p-6 flex flex-col justify-between">
+<div class="flex justify-between">
+<div class="w-8 h-8 border-l-2 border-t-2 border-primary/50 rounded-tl-lg"></div>
+<div class="w-8 h-8 border-r-2 border-t-2 border-primary/50 rounded-tr-lg"></div>
+</div>
+<!-- Center scan line simulation -->
+<div class="absolute top-1/3 left-0 w-full h-[1px] bg-primary/30 shadow-[0_0_10px_rgba(19,182,236,0.5)]"></div>
+</div>
+<!-- Top Camera Controls (Partially obscured context) -->
+<div class="absolute top-0 w-full p-4 pt-12 flex justify-between items-start z-10 bg-gradient-to-b from-black/80 to-transparent">
+<button class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-white text-[20px]">bolt</span>
+</button>
+<div class="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10">
+<span class="text-xs font-medium tracking-wider text-primary">BATCH MODE ACTIVE</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-white text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Dark Overlay Scrim -->
+<div class="absolute inset-0 z-20 bg-black/40 backdrop-blur-[2px] transition-opacity"></div>
+<!-- Quick-Action Drawer -->
+<div class="absolute bottom-0 left-0 w-full z-30 transform transition-transform duration-300 ease-out">
+<!-- Drawer Container -->
+<div class="bg-background-dark w-full rounded-t-[2rem] shadow-[0_-8px_30px_rgba(0,0,0,0.5)] flex flex-col relative overflow-hidden max-h-[85vh]">
+<!-- Handle -->
+<div class="w-full flex justify-center pt-4 pb-2" id="drag-handle">
+<div class="w-12 h-1.5 rounded-full bg-surface-border/80"></div>
+</div>
+<!-- Content Scroll Wrapper -->
+<div class="px-6 pb-8 pt-2 overflow-y-auto hide-scrollbar">
+<!-- Product Header -->
+<div class="mb-8">
+<div class="flex items-start justify-between gap-4">
+<div>
+<span class="inline-block text-xs font-bold text-primary tracking-widest uppercase mb-1">Scanned Successfully</span>
+<h1 class="text-[2rem] leading-[1.1] font-extrabold text-white mb-2 tracking-tight">Canned Black Beans</h1>
+<p class="text-gray-400 text-base font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+                                Goya Foods • 15.5 oz Can
+                            </p>
+</div>
+<!-- Thumbnail/Image of product -->
+<div class="shrink-0 w-16 h-16 rounded-xl bg-surface-dark border border-surface-border overflow-hidden p-1">
+<img class="w-full h-full object-cover rounded-lg opacity-80" data-alt="Close up of black beans texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0JQq_GGj6cmM_cFpB3s_8KEezH7XYug07SDjCSckilwcFhyAW3B5swFb_TR5dLZCutb7UQrxvOs1s_nlStQY2NqSIBdGyDkjaK9lWV8DvJlcYKMIZGpWZlW14mbQiPD-j4Rsn55ihl3uvUhyDq5-7OA5tygxiTWahHtfUSG0b4RXclb6PgnT6DJLamD1q7y5kxaPeCONP-mtRFdRJnsy5jPm9nwm4V6ba4B33jacRxodjLbSbfNdgoQcM-W8HLYcEMmVqYC6zdg"/>
+</div>
+</div>
+</div>
+<!-- Quantity Stepper (Massive Utility) -->
+<div class="mb-10">
+<label class="block text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Quantity to Add</label>
+<div class="flex items-center justify-between gap-4 bg-surface-dark rounded-2xl p-3 border border-surface-border shadow-inner">
+<!-- Minus Button -->
+<button class="w-20 h-20 shrink-0 rounded-xl bg-[#252A30] active:bg-[#1a1d21] text-white flex items-center justify-center transition-colors border border-surface-border/50 group focus:outline-none focus:ring-2 focus:ring-primary/50">
+<span class="material-symbols-outlined text-[40px] group-active:scale-90 transition-transform">remove</span>
+</button>
+<!-- Value Display -->
+<div class="flex-1 h-20 flex flex-col items-center justify-center">
+<input class="w-full bg-transparent text-center text-[3.5rem] font-black text-primary leading-none border-none p-0 focus:ring-0 selection:bg-primary/30" type="number" value="12"/>
+<span class="text-xs text-gray-500 font-medium -mt-1">units</span>
+</div>
+<!-- Plus Button -->
+<button class="w-20 h-20 shrink-0 rounded-xl bg-primary hover:bg-primary-dark active:bg-primary-dark text-background-dark flex items-center justify-center transition-all shadow-[0_0_15px_rgba(19,182,236,0.3)] group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background-dark">
+<span class="material-symbols-outlined text-[40px] font-bold group-active:scale-110 transition-transform">add</span>
+</button>
+</div>
+</div>
+<!-- Best By Date Scroller -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-3">
+<label class="block text-xs font-semibold text-gray-500 uppercase tracking-widest">Best By Date</label>
+<button class="text-primary text-xs font-medium hover:underline">Edit Manually</button>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="-mx-6 px-6 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory flex gap-3">
+<!-- Date Option 1 (Selected) -->
+<button class="snap-start shrink-0 min-w-[110px] h-[84px] rounded-xl border-2 border-primary bg-primary/10 flex flex-col items-center justify-center gap-1 relative overflow-hidden group">
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-semibold text-primary/80 uppercase tracking-wide">In 1 Year</span>
+<span class="text-lg font-bold text-white">Aug 2025</span>
+</button>
+<!-- Date Option 2 -->
+<button class="snap-start shrink-0 min-w-[110px] h-[84px] rounded-xl border border-surface-border bg-surface-dark flex flex-col items-center justify-center gap-1 text-gray-400 hover:border-gray-500 active:bg-surface-border/50 transition-all">
+<span class="text-xs font-medium uppercase tracking-wide">In 6 Mo</span>
+<span class="text-lg font-bold text-gray-300">Feb 2025</span>
+</button>
+<!-- Date Option 3 -->
+<button class="snap-start shrink-0 min-w-[110px] h-[84px] rounded-xl border border-surface-border bg-surface-dark flex flex-col items-center justify-center gap-1 text-gray-400 hover:border-gray-500 active:bg-surface-border/50 transition-all">
+<span class="text-xs font-medium uppercase tracking-wide">In 1 Mo</span>
+<span class="text-lg font-bold text-gray-300">Sep 2024</span>
+</button>
+<!-- Date Option 4 (Custom) -->
+<button class="snap-start shrink-0 min-w-[110px] h-[84px] rounded-xl border border-surface-border bg-surface-dark flex flex-col items-center justify-center gap-1 text-gray-400 hover:border-gray-500 active:bg-surface-border/50 transition-all border-dashed">
+<span class="material-symbols-outlined text-[24px] mb-1">calendar_month</span>
+<span class="text-xs font-medium">Custom</span>
+</button>
+</div>
+</div>
+<!-- Add Another Lot / Divider -->
+<div class="mb-8 relative">
+<button class="w-full group py-3 rounded-lg border border-dashed border-gray-600 hover:border-primary text-gray-400 hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-90">splitscreen</span>
+<span class="font-medium">Add Another Date / Lot</span>
+</button>
+</div>
+<!-- Sticky Footer Actions -->
+<div class="grid grid-cols-[1fr_2fr] gap-4 pt-2">
+<button class="h-14 rounded-xl text-gray-400 font-medium hover:bg-surface-dark hover:text-white transition-colors">
+                        Done
+                    </button>
+<button class="h-14 rounded-xl bg-primary hover:bg-primary-dark text-background-dark font-bold text-lg shadow-[0_4px_14px_0_rgba(19,182,236,0.39)] active:translate-y-[1px] transition-all flex items-center justify-center gap-2">
+<span>Save &amp; Scan Next</span>
+<span class="material-symbols-outlined text-[20px] mt-0.5">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel Pantry - Continuous Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#18434e",
+                        "primary-hover": "#225b69",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#141c1e",
+                        "surface-dark": "#1e282a",
+                        "accent-teal": "#4fd1c5",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .scan-line {
+            animation: scan 2s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-hidden h-screen w-full relative">
+<!-- Camera Feed Background Simulation -->
+<div class="absolute inset-0 z-0 bg-black">
+<img alt="Blurry view of pantry shelves with canned goods" class="w-full h-full object-cover opacity-60" data-alt="Blurry view of pantry shelves with canned goods in low light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaLUHmceZspQcfAslkjCg2cTBqXCtdOepmS2AFbNIVjw4U9fXpqhFb3zzFHHLmWkmTqKwagT7T3dn63mFkNdZZGjAHKXrwbfsRaEUbtGHRx_lANkt7oTnVKZIR0A_T6ECts_TAsSEeEXl_krvMOnQ4bm4YCgFWm6B7AEPfsT9sVqUEdi19CtYc-gj-0EZjY52v9KxRYUXnyomFd0KqfDcaz54fhWMRFObOh7eZERdpUDBMflX-i3Yez31Wiq1Gb305bS7YHJu3vg"/>
+<!-- Vignette/Dark Overlay for focus -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 pointer-events-none"></div>
+</div>
+<!-- Top Utility Header -->
+<div class="absolute top-0 w-full z-20 pt-12 pb-4 px-4 flex justify-between items-start bg-gradient-to-b from-black/80 to-transparent">
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-surface-dark/80 backdrop-blur-md border border-white/10 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-size: 28px;">close</span>
+</button>
+<div class="flex flex-col items-center mt-2">
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-accent-teal mb-1">Active Mode</span>
+<div class="bg-primary/90 px-3 py-1 rounded-full backdrop-blur border border-white/10 shadow-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent-teal animate-pulse"></span>
+<span class="text-sm font-semibold">Continuous Scan</span>
+</div>
+</div>
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-yellow-500/10 border-2 border-yellow-500/50 text-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.3)] active:bg-yellow-500 active:text-black transition-all">
+<span class="material-symbols-outlined filled" style="font-size: 28px; font-variation-settings: 'FILL' 1;">flashlight_on</span>
+</button>
+</div>
+<!-- Central Scanning Reticle -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pb-48">
+<div class="relative w-72 h-72 border border-white/30 rounded-3xl overflow-hidden bg-white/5 backdrop-blur-[2px]">
+<!-- Corner Markers -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-accent-teal rounded-tl-xl"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-accent-teal rounded-tr-xl"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-accent-teal rounded-bl-xl"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-accent-teal rounded-br-xl"></div>
+<!-- Scan Line -->
+<div class="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent to-accent-teal/20 scan-line border-b-2 border-accent-teal/50"></div>
+<!-- Center Crosshair -->
+<div class="absolute inset-0 flex items-center justify-center opacity-30">
+<div class="w-4 h-4 border border-white rounded-full"></div>
+<div class="absolute w-full h-[1px] bg-white/20"></div>
+<div class="absolute h-full w-[1px] bg-white/20"></div>
+</div>
+</div>
+<div class="absolute mt-80 bg-black/60 px-4 py-2 rounded-lg backdrop-blur text-xs font-medium text-white/80 tracking-wide border border-white/10">
+            Center barcode in box
+        </div>
+</div>
+<!-- Quick-Action Drawer -->
+<div class="absolute bottom-0 w-full z-30 bg-surface-dark border-t border-white/10 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col max-h-[50vh] transition-transform duration-300 ease-out">
+<!-- Handle for dragging -->
+<div class="w-full flex justify-center pt-3 pb-1">
+<div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<div class="px-5 pb-6 pt-2 flex flex-col gap-6 overflow-y-auto">
+<!-- Detected Item Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col">
+<span class="text-accent-teal text-xs font-bold uppercase tracking-wider mb-1">Detected Product</span>
+<h2 class="text-2xl font-bold leading-tight text-white">Campbells Beans (15oz)</h2>
+<p class="text-gray-400 text-sm mt-1">Found in database • SKU #849201</p>
+</div>
+<!-- Manual Edit Button -->
+<button class="shrink-0 p-3 rounded-xl bg-white/5 hover:bg-white/10 active:bg-white/20 transition-colors border border-white/5">
+<span class="material-symbols-outlined text-white/70">edit</span>
+</button>
+</div>
+<!-- Main Controls Grid -->
+<div class="grid grid-cols-1 gap-5">
+<!-- Quantity Section: Glove Friendly Size -->
+<div class="bg-black/20 p-4 rounded-2xl border border-white/5">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2 text-gray-300">
+<span class="material-symbols-outlined" style="font-size: 20px;">numbers</span>
+<span class="text-sm font-semibold uppercase tracking-wide">Quantity</span>
+</div>
+<span class="text-xs text-gray-500">Unit: Can</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<button class="flex-1 h-16 rounded-xl bg-primary/30 border border-primary/50 text-white hover:bg-primary/50 active:bg-primary active:scale-95 transition-all flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined" style="font-size: 32px;">remove</span>
+</button>
+<div class="flex flex-col items-center justify-center min-w-[80px]">
+<span class="text-4xl font-black text-white tabular-nums tracking-tighter">12</span>
+</div>
+<button class="flex-1 h-16 rounded-xl bg-primary text-white hover:bg-primary-hover active:scale-95 transition-all flex items-center justify-center shadow-lg border-t border-white/10">
+<span class="material-symbols-outlined" style="font-size: 32px;">add</span>
+</button>
+</div>
+</div>
+<!-- Date & Lot Section -->
+<div class="bg-black/20 p-4 rounded-2xl border border-white/5">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2 text-gray-300">
+<span class="material-symbols-outlined" style="font-size: 20px;">event</span>
+<span class="text-sm font-semibold uppercase tracking-wide">Expiration Date</span>
+</div>
+</div>
+<!-- Horizontal Scroller for Date -->
+<div class="relative flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar snap-x">
+<!-- Helper shadow for scroll indication -->
+<div class="absolute right-0 top-0 bottom-2 w-12 bg-gradient-to-l from-black/40 to-transparent pointer-events-none z-10"></div>
+<!-- Active Date Card -->
+<div class="snap-start shrink-0">
+<button class="flex flex-col items-center justify-center w-28 h-20 rounded-xl bg-accent-teal text-background-dark border-2 border-accent-teal shadow-[0_0_15px_rgba(79,209,197,0.3)]">
+<span class="text-xs font-bold uppercase opacity-80">Dec</span>
+<span class="text-2xl font-black">2025</span>
+</button>
+</div>
+<!-- Other dates -->
+<div class="snap-start shrink-0">
+<button class="flex flex-col items-center justify-center w-28 h-20 rounded-xl bg-surface-dark border border-white/20 text-gray-400 hover:border-white/50 hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase">Nov</span>
+<span class="text-xl font-bold">2025</span>
+</button>
+</div>
+<div class="snap-start shrink-0">
+<button class="flex flex-col items-center justify-center w-28 h-20 rounded-xl bg-surface-dark border border-white/20 text-gray-400 hover:border-white/50 hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase">Oct</span>
+<span class="text-xl font-bold">2025</span>
+</button>
+</div>
+<!-- Add Lot Button -->
+<div class="snap-start shrink-0 pl-2 border-l border-white/10">
+<button class="flex flex-col items-center justify-center w-20 h-20 rounded-xl bg-white/5 border border-dashed border-white/30 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all gap-1">
+<span class="material-symbols-outlined">playlist_add</span>
+<span class="text-[10px] font-bold uppercase">Add Lot</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Confirmation Action -->
+<button class="w-full h-16 mt-2 rounded-xl bg-white text-surface-dark font-black text-lg uppercase tracking-wide hover:bg-gray-100 active:scale-[0.98] transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'wght' 700;">check_circle</span>
+                Confirm Scan
+            </button>
+<!-- Safe Area Spacer for iOS Home Bar -->
+<div class="h-4"></div>
+</div>
+</div>
+</body></html>

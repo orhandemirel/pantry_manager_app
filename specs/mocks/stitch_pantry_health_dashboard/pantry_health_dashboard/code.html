@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pantry Health Dashboard - Sentinel Pantry</title>
+<!-- CRITICAL: Material Symbols Link -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#18434e",
+              "primary-highlight": "#2d6a78", // Lighter version for better contrast on dark
+              "background-light": "#f6f7f8",
+              "background-dark": "#141c1e",
+              "surface-dark": "#1c2426",
+              "alert-critical": "#ef4444",
+              "alert-warning": "#f97316",
+              "status-good": "#10b981",
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            boxShadow: {
+                'glow': '0 0 15px rgba(24, 67, 78, 0.5)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom gauge animation */
+        @keyframes dash {
+            from { stroke-dashoffset: 691; }
+            to { stroke-dashoffset: 345; }
+        }
+        .animate-gauge {
+            animation: dash 1.5s ease-out forwards;
+        }
+        
+        /* Tactical grid background pattern overlay */
+        .tactical-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden min-h-screen relative selection:bg-primary-highlight selection:text-white pb-24">
+<!-- Tactical Grid Overlay -->
+<div class="absolute inset-0 pointer-events-none tactical-grid z-0"></div>
+<!-- Top Status Header -->
+<header class="relative z-10 flex items-center justify-between p-4 pt-12 pb-2 bg-gradient-to-b from-background-dark to-transparent">
+<div class="flex flex-col">
+<h2 class="text-white text-2xl font-extrabold leading-tight tracking-tight">PANTRY HEALTH</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-good opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-status-good"></span>
+</span>
+<span class="text-status-good text-xs font-bold uppercase tracking-[0.15em]">System Secure</span>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/20 hover:bg-primary/40 text-white border border-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">notifications</span>
+</button>
+</div>
+</header>
+<main class="relative z-10 flex flex-col gap-6 p-4">
+<!-- Supply Gauge Section (Custom HUD Component) -->
+<div class="flex flex-col items-center justify-center py-4 relative">
+<div class="relative w-72 h-72 flex items-center justify-center">
+<!-- SVG Gauge -->
+<svg class="w-full h-full transform -rotate-90 filter drop-shadow-lg">
+<!-- Background Circle -->
+<circle cx="144" cy="144" fill="transparent" r="110" stroke="#1c2426" stroke-width="16"></circle>
+<!-- Progress Circle (Animated via CSS) -->
+<circle class="animate-gauge" cx="144" cy="144" fill="transparent" r="110" stroke="#2d6a78" stroke-dasharray="691" stroke-dashoffset="691" stroke-linecap="round" stroke-width="16"></circle>
+</svg>
+<!-- Inner Data Display -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-gray-400 text-xs font-bold uppercase tracking-widest mb-1">Duration</span>
+<span class="text-7xl font-bold text-white tracking-tighter tabular-nums drop-shadow-md">45</span>
+<span class="text-xl font-medium text-white/80">DAYS</span>
+</div>
+</div>
+<!-- Secondary Goal Stat -->
+<div class="flex items-center gap-2 bg-surface-dark px-4 py-1.5 rounded-full border border-white/5 shadow-lg -mt-4">
+<span class="text-gray-400 text-xs font-medium">Goal: 90 Days</span>
+<div class="h-3 w-[1px] bg-white/10"></div>
+<span class="text-primary-highlight text-xs font-bold">50%</span>
+</div>
+</div>
+<!-- Tactical Alert Badges (Priority Actions) -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Critical Alert -->
+<button class="flex flex-col p-4 rounded-xl bg-gradient-to-br from-red-950/40 to-red-900/10 border border-red-900/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-50 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-alert-critical">chevron_right</span>
+</div>
+<div class="flex items-center justify-center w-10 h-10 rounded-lg bg-red-500/10 text-alert-critical mb-3">
+<span class="material-symbols-outlined filled">warning</span>
+</div>
+<div class="flex flex-col items-start gap-0.5">
+<span class="text-3xl font-bold text-white tabular-nums">3</span>
+<span class="text-alert-critical text-sm font-bold uppercase tracking-wider">Expired</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-alert-critical/30"></div>
+</button>
+<!-- Warning Alert -->
+<button class="flex flex-col p-4 rounded-xl bg-gradient-to-br from-orange-950/40 to-orange-900/10 border border-orange-900/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-50 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-alert-warning">chevron_right</span>
+</div>
+<div class="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500/10 text-alert-warning mb-3">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex flex-col items-start gap-0.5">
+<span class="text-3xl font-bold text-white tabular-nums">5</span>
+<span class="text-alert-warning text-sm font-bold uppercase tracking-wider">Expiring</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-alert-warning/30"></div>
+</button>
+</div>
+<!-- Section Divider -->
+<div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent w-full my-2"></div>
+<!-- Category Status List -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end px-1">
+<h3 class="text-white text-sm font-bold uppercase tracking-wider text-opacity-90">Category Status</h3>
+<button class="text-primary-highlight text-xs font-bold uppercase hover:text-white transition-colors">Details</button>
+</div>
+<!-- List Items -->
+<div class="flex flex-col gap-3">
+<!-- Water -->
+<div class="bg-surface-dark border border-white/5 rounded-lg p-4 flex flex-col gap-3 shadow-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded bg-primary/20 flex items-center justify-center text-primary-highlight">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<p class="text-white text-base font-bold leading-tight">Water</p>
+<p class="text-gray-500 text-xs mt-0.5">60 Gallons • <span class="text-status-good">Secure</span></p>
+</div>
+</div>
+<span class="text-white text-lg font-bold">100%</span>
+</div>
+<!-- Bar -->
+<div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden">
+<div class="h-full bg-status-good w-full rounded-full shadow-[0_0_10px_rgba(16,185,129,0.4)]"></div>
+</div>
+</div>
+<!-- Proteins -->
+<div class="bg-surface-dark border border-white/5 rounded-lg p-4 flex flex-col gap-3 shadow-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded bg-primary/20 flex items-center justify-center text-primary-highlight">
+<span class="material-symbols-outlined">set_meal</span>
+</div>
+<div>
+<p class="text-white text-base font-bold leading-tight">Canned Proteins</p>
+<p class="text-gray-500 text-xs mt-0.5">120 Cans • <span class="text-status-good">Good</span></p>
+</div>
+</div>
+<span class="text-white text-lg font-bold">85%</span>
+</div>
+<!-- Bar -->
+<div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden">
+<div class="h-full bg-status-good w-[85%] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.4)]"></div>
+</div>
+</div>
+<!-- Grains (Critical) -->
+<div class="bg-surface-dark border border-red-900/30 rounded-lg p-4 flex flex-col gap-3 shadow-md relative overflow-hidden">
+<!-- Subtle red warning tint -->
+<div class="absolute inset-0 bg-red-500/5 pointer-events-none"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center text-alert-critical">
+<span class="material-symbols-outlined">grain</span>
+</div>
+<div>
+<p class="text-white text-base font-bold leading-tight">Dry Grains</p>
+<p class="text-gray-500 text-xs mt-0.5">Low Stock • <span class="text-alert-critical font-bold">Critical</span></p>
+</div>
+</div>
+<span class="text-alert-critical text-lg font-bold">20%</span>
+</div>
+<!-- Bar -->
+<div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden relative z-10">
+<div class="h-full bg-alert-critical w-[20%] rounded-full shadow-[0_0_10px_rgba(239,68,68,0.4)]"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-24 right-5 z-40">
+<button class="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-highlight text-white shadow-glow hover:scale-105 active:scale-95 transition-transform duration-200 group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-background-dark/95 backdrop-blur-xl border-t border-white/5 pb-8 pt-4 px-6 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1.5 min-w-[64px] group">
+<div class="bg-primary/20 px-4 py-1 rounded-full group-hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-white filled">dashboard</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-white">Status</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 min-w-[64px] group opacity-60 hover:opacity-100 transition-opacity">
+<div class="px-4 py-1">
+<span class="material-symbols-outlined text-white">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-white">Invt</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 min-w-[64px] group opacity-60 hover:opacity-100 transition-opacity">
+<div class="px-4 py-1">
+<span class="material-symbols-outlined text-white">settings</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-white">Setup</span>
+</button>
+</nav>
+</body></html>

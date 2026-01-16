@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scan Session Summary</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cf63",
+                        "primary-dark": "#12a850",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#111317",
+                        "surface-dark": "#1c1f26", 
+                        "surface-highlight": "#252932",
+                        "text-secondary": "#8890a0",
+                        "border-dark": "#2a2e38",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "card": "0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15)",
+                        "glow": "0 0 15px rgba(23, 207, 99, 0.15)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111317; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2e38; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a404d; 
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        
+        .material-symbols-outlined.filled {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden h-screen flex flex-col text-white">
+<!-- Header Section -->
+<header class="flex-none z-20 bg-background-dark/95 backdrop-blur-md border-b border-border-dark pt-safe-top">
+<div class="px-5 h-16 flex items-center justify-between">
+<!-- Left: Icon (Back/Close context) -->
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-surface-highlight transition-colors text-text-secondary hover:text-white group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">close</span>
+</button>
+<!-- Center: Title -->
+<h1 class="text-lg font-bold tracking-tight text-white">Session Summary</h1>
+<!-- Right: Secondary Action (e.g. History or Help) -->
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-surface-highlight transition-colors text-text-secondary hover:text-white group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">history</span>
+</button>
+</div>
+<!-- Session Stats / Sub-header -->
+<div class="px-6 pb-4 pt-1 flex items-end justify-between">
+<div>
+<div class="flex items-center gap-2 text-primary text-sm font-medium mb-0.5">
+<span class="material-symbols-outlined filled text-[18px]">check_circle</span>
+<span>Ready for review</span>
+</div>
+<h2 class="text-3xl font-bold tracking-tight text-white">18 items</h2>
+</div>
+<div class="text-right">
+<p class="text-xs text-text-secondary font-medium uppercase tracking-wider mb-1">Batch ID</p>
+<p class="text-sm font-mono text-gray-400 bg-surface-highlight px-2 py-1 rounded">#XP-9021</p>
+</div>
+</div>
+</header>
+<!-- Main Scrollable List -->
+<main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 relative">
+<!-- Overlay gradient at top for smooth scroll fade -->
+<div class="fixed top-[135px] left-0 right-0 h-6 bg-gradient-to-b from-background-dark to-transparent z-10 pointer-events-none"></div>
+<!-- List Item 1 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<!-- Quantity Indicator -->
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-primary">12</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<!-- Item Details -->
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Black Beans</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Goya • 15.5 oz Can
+                </p>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button aria-label="Edit" class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button aria-label="Delete" class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-primary">6</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Jasmine Rice</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Royal • 5lb Bag
+                </p>
+</div>
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-white">2</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Tomato Sauce</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Hunt's • Basil &amp; Garlic
+                </p>
+</div>
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 4 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-white">1</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Sriracha Chili Sauce</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Huy Fong • 28 oz
+                </p>
+</div>
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 5 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-white">3</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Almond Breeze</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Blue Diamond • Unsweet
+                </p>
+</div>
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 6 -->
+<div class="group relative flex items-center bg-surface-dark border border-border-dark rounded-xl p-4 shadow-card hover:border-primary/40 transition-all duration-200">
+<div class="shrink-0 flex flex-col items-center justify-center w-14 h-14 bg-surface-highlight rounded-lg border border-border-dark mr-4">
+<span class="text-2xl font-bold text-white">24</span>
+<span class="text-[10px] uppercase font-bold text-text-secondary leading-none mt-[-2px]">count</span>
+</div>
+<div class="flex-1 min-w-0 pr-2">
+<h3 class="text-lg font-semibold text-white truncate leading-tight">Bottled Water</h3>
+<p class="text-sm text-text-secondary truncate mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] opacity-70">qr_code_2</span>
+                    Kirkland • 16.9 fl oz
+                </p>
+</div>
+<div class="flex items-center gap-1 pl-2 border-l border-border-dark/50">
+<button class="p-2 text-text-secondary hover:text-white hover:bg-surface-highlight rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger hover:bg-danger/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Space for footer -->
+<div class="h-24"></div>
+</main>
+<!-- Sticky Footer -->
+<div class="flex-none p-4 pb-6 bg-background-dark/95 backdrop-blur-xl border-t border-border-dark shadow-[0_-4px_20px_rgba(0,0,0,0.4)] z-30">
+<div class="max-w-md mx-auto w-full flex flex-col gap-3">
+<!-- Warning/Info Toast (Contextual) -->
+<!-- <div class="text-center text-xs text-text-secondary mb-1 flex items-center justify-center gap-1 opacity-60">
+                <span class="material-symbols-outlined text-[16px]">info</span>
+                Items will be added to Main Inventory
+             </div> -->
+<button class="w-full relative group overflow-hidden bg-primary hover:bg-primary-dark text-white font-bold rounded-xl py-4 transition-all duration-300 shadow-glow active:scale-[0.98]">
+<div class="relative z-10 flex items-center justify-center gap-2 uppercase tracking-wide text-lg">
+<span>Finalize &amp; Save</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<!-- Shimmer Effect -->
+<div class="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-0"></div>
+</button>
+</div>
+</div>
+</body></html>

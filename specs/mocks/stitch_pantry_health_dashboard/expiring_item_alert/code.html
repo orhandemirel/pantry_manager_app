@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expiring Item Alert - Sentinel Pantry</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f0f57",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#121416",
+                        "alert-amber": "#FFBF00",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .hazard-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 10px,
+                rgba(15, 15, 87, 0.05) 10px,
+                rgba(15, 15, 87, 0.05) 20px
+            );
+        }
+        .hard-shadow {
+            box-shadow: 6px 6px 0px 0px #0f0f57;
+        }
+        .hard-shadow-sm {
+            box-shadow: 3px 3px 0px 0px #0f0f57;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col relative overflow-hidden">
+<!-- Blurred Backdrop mimicking the app behind -->
+<div class="absolute inset-0 z-0 bg-cover bg-center opacity-20 blur-xl scale-110" data-alt="blurred background of pantry shelves" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVVkQcWKZF-aASSfbm0C7B_Nh-DeJ2JAaTnuMIIUdWygmioOsBCeupPX8dNhZMJ9GDqqh44CuD1HL1fD6vZqu-7HwYDX_2kYdXoKXL_YDSN5mI_OXEEjTEFFPrpGW8oQvhQOaRP0amjzzZsUtbtpbjM1871jItm8alBqussTEJExe7IGE5HtLsIpgplToBjC6ItIqN2_7tuYr08K03qTVIXouU5KNzcYGmZc0KHmLUb2gpfa7epyq05WO9elbLh43tYXTFp0JOYw');"></div>
+<div class="absolute inset-0 z-0 bg-background-dark/80 backdrop-blur-sm"></div>
+<!-- Main Modal Container -->
+<div class="relative z-10 flex-grow flex items-center justify-center p-4 sm:p-6 w-full h-full">
+<!-- Alert Card -->
+<div class="w-full max-w-sm bg-alert-amber rounded-2xl border-4 border-primary hard-shadow overflow-hidden flex flex-col relative animate-in fade-in zoom-in-95 duration-300">
+<!-- Hazard Background Pattern Overlay -->
+<div class="absolute inset-0 hazard-stripes pointer-events-none z-0"></div>
+<!-- Content Wrapper -->
+<div class="relative z-10 flex flex-col h-full">
+<!-- Header Section -->
+<div class="pt-8 pb-4 flex flex-col items-center justify-center text-primary">
+<div class="mb-2 bg-primary/10 p-3 rounded-full border-2 border-primary">
+<span class="material-symbols-outlined text-[40px] leading-none text-primary font-bold">warning</span>
+</div>
+<p class="text-primary text-sm font-bold tracking-widest uppercase border-b-2 border-primary/20 pb-1">Expiration Warning</p>
+</div>
+<!-- Main Focus: Days Left -->
+<div class="text-center px-4 pb-2">
+<h1 class="text-primary text-[64px] leading-[0.85] font-black tracking-tighter">
+                        30
+                    </h1>
+<p class="text-primary text-2xl font-extrabold uppercase tracking-tight mt-1">Days Left</p>
+</div>
+<!-- Item Card (Inserted into the amber bg) -->
+<div class="px-6 py-6">
+<div class="bg-white border-2 border-primary rounded-xl p-4 flex flex-col gap-4 hard-shadow-sm">
+<!-- Product Layout -->
+<div class="flex gap-4 items-start">
+<div class="w-20 h-20 shrink-0 bg-gray-100 rounded-lg border-2 border-primary overflow-hidden relative">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Bag of whole wheat flour on a wooden surface" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDB3bXoozH7cxksTAG6dTP1_Eg-r77jCGUR9ShhaO9gj3rZjeNLtBymh61ntDyLETrYlUat_VT10ZL2sus1cbSqcVe1PMNX_DTtQBsH-Zq7jrYhz8oDWBOO1iNW5_lJyp_iDpVuLbKj2SgKs3_8L4mqlWX5LAtDcCnhP3up_7Yo0FuC2favpzZCPIJYPqFP4EPfkfN-UA91g3HuC8uKoE4pmFj9ofWFIsvgi0--rHGie70bXk_901TiLHN7fG5tEcsFCxixXeq2fQ");'>
+</div>
+</div>
+<div class="flex flex-col justify-center pt-1">
+<h2 class="text-primary text-xl font-bold leading-tight tracking-tight">Whole Wheat Flour</h2>
+<p class="text-primary/70 text-xs font-medium mt-1">Added: Oct 12, 2023</p>
+</div>
+</div>
+<!-- Location Pill -->
+<div class="flex items-center gap-2 bg-primary text-white px-3 py-2 rounded-lg self-start w-full">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-sm font-bold uppercase tracking-wide truncate">Basement Shelf B</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-auto p-6 pt-2 flex flex-col gap-3 pb-8">
+<!-- Primary Action -->
+<button class="group relative w-full flex items-center justify-center bg-primary text-white h-16 rounded-xl border-2 border-primary hard-shadow-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="material-symbols-outlined mr-2 text-[24px]">restaurant</span>
+<span class="text-lg font-black uppercase tracking-wider">Consume Now</span>
+</button>
+<!-- Secondary Action -->
+<button class="w-full flex items-center justify-center bg-transparent text-primary h-14 rounded-xl border-2 border-primary font-bold text-lg hover:bg-primary/5 active:bg-primary/10 transition-colors uppercase tracking-wide">
+                        Dismiss
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
