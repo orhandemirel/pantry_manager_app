@@ -6,11 +6,11 @@
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
-      <div v-if="!isSupported" class="flex flex-col items-center justify-center p-6 h-full space-y-4">
+      <div v-if="!isSupported" :class="[isDark ? 'bg-background-dark text-white' : 'bg-background-light text-primary', 'flex flex-col items-center justify-center p-6 h-full space-y-4']">
         <h2 class="text-xl font-bold">Simulator</h2>
-        <p class="text-center text-gray-500">Camera scanning is not available in browser. Enter a barcode manually.</p>
+        <p :class="[isDark ? 'text-gray-400' : 'text-gray-600', 'text-center']">Camera scanning is not available in browser. Enter a barcode manually.</p>
         
-        <ion-item class="w-full">
+        <ion-item class="w-full" :color="isDark ? 'dark' : ''">
             <ion-label position="stacked">Barcode</ion-label>
             <ion-input v-model="manualBarcode" placeholder="e.g. 123456789"></ion-input>
         </ion-item>
@@ -19,11 +19,12 @@
             Simulate Scan
         </ion-button>
         
-        <div class="mt-8 p-4 bg-gray-100 rounded-lg">
+        <div :class="[isDark ? 'bg-surface-dark border-white/5' : 'bg-white border-black/5', 'mt-8 p-4 rounded-lg border w-full']">
             <p class="text-sm font-bold mb-2">Test Barcodes:</p>
-            <ul class="text-sm space-y-1">
-                <li @click="manualBarcode = '3017620422003'" class="text-blue-600 cursor-pointer">Nutella (3017620422003)</li>
-                <li @click="manualBarcode = '5449000000996'" class="text-blue-600 cursor-pointer">Coca Cola (5449000000996)</li>
+            <ul class="text-sm space-y-2">
+                <li @click="manualBarcode = '3017620422003'" class="text-primary-highlight font-bold cursor-pointer hover:underline">Nutella (3017620422003)</li>
+                <li @click="manualBarcode = '5449000000996'" class="text-primary-highlight font-bold cursor-pointer hover:underline">Coca Cola (5449000000996)</li>
+                <li @click="manualBarcode = '0000105000073'" class="text-primary-highlight font-bold cursor-pointer hover:underline">Herbal Tea (0000105000073)</li>
             </ul>
         </div>
       </div>
@@ -54,10 +55,12 @@ import { ref } from 'vue';
 import { Capacitor } from '@capacitor/core';
 import { BarcodeScanner, BarcodeFormat, LensFacing } from '@capacitor-mlkit/barcode-scanning';
 import ScanResultModal from '@/components/ScanResultModal.vue';
+import { useTheme } from '@/services/ThemeService';
 
 const router = useIonRouter();
 const isSupported = ref(false);
 const manualBarcode = ref('');
+const { isDark } = useTheme();
 
 const checkSupport = async () => {
     if (Capacitor.getPlatform() === 'web') {

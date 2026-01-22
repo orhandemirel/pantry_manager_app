@@ -1,18 +1,9 @@
 <template>
   <ion-page>
-    <div class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden h-screen flex flex-col">
-      <!-- Top Status Bar Area (Mock) -->
-      <div class="h-12 w-full bg-background-light dark:bg-background-dark shrink-0 flex items-end justify-between px-6 pb-2 select-none">
-        <span class="text-xs font-bold tracking-widest opacity-80">Connected</span>
-        <div class="flex gap-1.5">
-          <span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
-          <span class="material-symbols-outlined text-[18px]">wifi</span>
-          <span class="material-symbols-outlined text-[18px]">battery_full</span>
-        </div>
-      </div>
+    <div :class="[isDark ? 'bg-background-dark text-white' : 'bg-background-light text-slate-900', 'font-display antialiased overflow-hidden h-screen flex flex-col']">
 
       <!-- Header -->
-      <header class="flex items-center justify-between px-5 py-4 bg-background-light dark:bg-background-dark shrink-0">
+      <header :class="[isDark ? 'bg-background-dark' : 'bg-background-light', 'flex items-center justify-between px-5 py-4 shrink-0']">
         <div class="flex flex-col">
           <h1 class="text-2xl font-bold tracking-tight uppercase">Larder</h1>
           <span class="text-xs text-gray-400 font-medium tracking-wider uppercase">Sentinel Pantry</span>
@@ -30,7 +21,12 @@
           </div>
           <input 
             v-model="searchQuery"
-            class="block w-full p-4 pl-10 text-sm bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary placeholder-gray-500 dark:placeholder-gray-600 text-slate-900 dark:text-gray-100 transition-all shadow-sm" 
+            :class="[
+              isDark 
+                ? 'bg-surface-dark border-gray-700 placeholder-gray-600 text-gray-100' 
+                : 'bg-white border-gray-200 placeholder-gray-500 text-slate-900',
+              'block w-full p-4 pl-10 text-sm border rounded-lg focus:ring-1 focus:ring-primary focus:border-primary transition-all shadow-sm'
+            ]"
             placeholder="Search inventory..." 
             type="text"
           />
@@ -38,7 +34,7 @@
       </div>
 
       <!-- Filter Chips -->
-      <div class="px-5 py-4 shrink-0 border-b border-gray-200 dark:border-gray-800">
+      <div :class="[isDark ? 'border-gray-800' : 'border-gray-200', 'px-5 py-4 shrink-0 border-b']">
         <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
           <button 
             v-for="filter in filters" 
@@ -48,7 +44,9 @@
               'flex items-center justify-center px-4 py-2 text-sm font-medium rounded whitespace-nowrap transition-colors',
               activeFilter === filter 
                 ? 'bg-primary text-white font-semibold shadow-md shadow-primary/10' 
-                : 'bg-white dark:bg-surface-dark text-slate-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-primary/50'
+                : (isDark 
+                    ? 'bg-surface-dark text-gray-300 border border-gray-700 hover:border-primary/50' 
+                    : 'bg-white text-slate-600 border border-gray-200 hover:border-primary/50')
             ]"
           >
             {{ filter }}
@@ -66,25 +64,28 @@
             v-for="product in filteredProducts" 
             :key="product.id"
             @click="router.push('/tabs/larder/product/' + product.id)"
-            class="group relative flex flex-col bg-white dark:bg-surface-dark rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm active:border-primary transition-all overflow-hidden cursor-pointer"
+            :class="[
+              isDark ? 'bg-surface-dark border-gray-800' : 'bg-white border-gray-200',
+              'group relative flex flex-col rounded-lg border shadow-sm active:border-primary transition-all overflow-hidden cursor-pointer'
+            ]"
         >
             <!-- Status Bar (Mock Logic: Random for now or based on quantity) -->
             <div :class="['absolute left-0 top-0 bottom-0 w-1.5', getStatusBarColor(product)]"></div>
             
             <div class="flex items-center justify-between p-4 pl-5">
                 <div class="flex flex-col gap-1.5">
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">{{ product.name }}</h3>
+                    <h3 :class="[isDark ? 'text-white' : 'text-slate-900', 'text-base font-bold leading-tight']">{{ product.name }}</h3>
                     <div class="flex items-center gap-2">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary dark:text-teal-400 border border-primary/20">
+                        <span :class="[isDark ? 'text-teal-400' : 'text-primary', 'inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/20 border border-primary/20']">
                             {{ product.brand || 'No Brand' }}
                         </span>
                          <!-- Placeholder for Expiration Date - would need to find nearest expiry -->
-                        <span class="text-xs text-gray-500 dark:text-gray-400">Lots: {{ getLotsCount(product.id) }}</span>
+                        <span :class="isDark ? 'text-gray-400' : 'text-gray-500'" class="text-xs">Lots: {{ getLotsCount(product.id) }}</span>
                     </div>
                 </div>
                 <div class="flex flex-col items-end justify-center min-w-[80px]">
                     <span :class="['text-xl font-bold', getQuantityColor(product)]">{{ getTotalQuantity(product.id) }}</span>
-                    <span class="text-[10px] uppercase font-medium text-gray-500 dark:text-gray-400 tracking-wide">{{ product.default_unit || 'Units' }}</span>
+                    <span :class="[isDark ? 'text-gray-400' : 'text-gray-500', 'text-[10px] uppercase font-medium tracking-wide']">{{ product.default_unit || 'Units' }}</span>
                 </div>
             </div>
         </div>
@@ -98,16 +99,27 @@ import { IonPage } from '@ionic/vue';
 import { useRouter } from 'vue-router';
 import { useInventoryStore } from '@/stores/inventory';
 import { ref, computed, onMounted } from 'vue';
+import { useTheme } from '@/services/ThemeService';
+
+import { useRoute } from 'vue-router';
 
 const router = useRouter();
+const route = useRoute();
 const store = useInventoryStore();
+const { isDark } = useTheme();
 
 const searchQuery = ref('');
 const activeFilter = ref('All Items');
-const filters = ['All Items', 'Protein', 'Grain', 'Water', 'Medical', 'Fuel'];
+const filters = ['All Items', 'Expired', 'Expiring', 'Protein', 'Grain', 'Water', 'Medical', 'Fuel'];
 
 onMounted(() => {
     store.initialize();
+    if (route.query.filter && typeof route.query.filter === 'string') {
+        const queryFilter = route.query.filter;
+        if (filters.includes(queryFilter)) {
+            activeFilter.value = queryFilter;
+        }
+    }
 });
 
 const getLotsCount = (productId: number | undefined) => {
@@ -139,6 +151,37 @@ const filteredProducts = computed(() => {
     if (activeFilter.value !== 'All Items') {
         const filter = activeFilter.value.toLowerCase();
         result = result.filter(p => {
+             // Status Filtering
+             if (filter === 'expired') {
+                 const lots = store.lots.filter(l => l.product_id === p.id);
+                 return lots.some(l => {
+                     if (!l.expiration_date) return false;
+                     const exp = new Date(l.expiration_date);
+                     exp.setHours(0, 0, 0, 0);
+                     
+                     const today = new Date();
+                     today.setHours(0, 0, 0, 0);
+                     
+                     return exp.getTime() < today.getTime();
+                 });
+             }
+             if (filter === 'expiring') {
+                 const lots = store.lots.filter(l => l.product_id === p.id);
+                 return lots.some(l => {
+                     if (!l.expiration_date) return false;
+                     const exp = new Date(l.expiration_date);
+                     exp.setHours(0, 0, 0, 0);
+                     
+                     const today = new Date();
+                     today.setHours(0, 0, 0, 0);
+                     
+                     const threshold = new Date(today);
+                     threshold.setDate(threshold.getDate() + 30);
+                     
+                     return exp.getTime() >= today.getTime() && exp.getTime() <= threshold.getTime();
+                 });
+             }
+
              // Heuristic: Match category or name or loosely specific keywords
              const matchesCategory = p.category && p.category.toLowerCase().includes(filter);
              const matchesName = p.name.toLowerCase().includes(filter);
@@ -165,6 +208,6 @@ const getQuantityColor = (product: any) => {
      const qty = getTotalQuantity(product.id);
      if (qty === 0) return 'text-status-red';
      if (qty < 5) return 'text-status-amber';
-     return 'text-slate-900 dark:text-white';
+     return isDark.value ? 'text-white' : 'text-slate-900';
 };
 </script>

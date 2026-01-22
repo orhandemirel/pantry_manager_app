@@ -49,13 +49,36 @@ export const useInventoryStore = defineStore('inventory', {
         totalItems: (state) => state.lots.reduce((acc, lot) => acc + lot.quantity, 0),
         expiringSoon: (state) => {
             const today = new Date();
-            const threshold = new Date();
-            threshold.setDate(today.getDate() + 30); // 30 days
+            today.setHours(0, 0, 0, 0); // Normalize to midnight
+
+            const threshold = new Date(today);
+            threshold.setDate(threshold.getDate() + 30); // 30 days from now
+
+            return state.lots.filter(lot => {
+                if (!lot.expiration_date) return false;
+
+                // Parse expiration date (assuming 'YYYY-MM-DD' or ISO string)
+                // We create a date object and normalize it to midnight to avoid timezone/time-of-day offsets
+                const exp = new Date(lot.expiration_date);
+                exp.setHours(0, 0, 0, 0);
+
+                // Logic:
+                // Expired: exp < today
+                // Expiring: exp >= today AND exp <= threshold
+
+                return exp.getTime() >= today.getTime() && exp.getTime() <= threshold.getTime();
+            }).length;
+        },
+        expiredCount: (state): number => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Normalize to midnight
 
             return state.lots.filter(lot => {
                 if (!lot.expiration_date) return false;
                 const exp = new Date(lot.expiration_date);
-                return exp >= today && exp <= threshold;
+                exp.setHours(0, 0, 0, 0);
+
+                return exp.getTime() < today.getTime();
             }).length;
         }
     },
